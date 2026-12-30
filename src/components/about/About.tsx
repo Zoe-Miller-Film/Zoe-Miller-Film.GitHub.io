@@ -58,7 +58,8 @@ function Portrait({ portrait }: { portrait: SiteImage }) {
       alt={portrait.alt}
       width={width}
       height={height}
-      loading="lazy"
+      // Loads up front, behind the splash tiles, so it's ready before it's scrolled to.
+      fetchPriority="low"
       className="relative block h-auto w-full rounded-[3px] shadow-plate md:h-full md:rounded-none md:object-cover"
     />
   );

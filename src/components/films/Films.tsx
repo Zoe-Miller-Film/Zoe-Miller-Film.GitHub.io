@@ -120,7 +120,8 @@ function FilmStill({ film: { title, still, url } }: { film: Film }) {
       alt={still.alt}
       width={1600}
       height={900}
-      loading="lazy"
+      // Loads up front, behind the splash tiles, so it's ready before it's scrolled to.
+      fetchPriority="low"
       className="block aspect-video h-auto w-full rounded-[3px] object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
     />
   );

@@ -81,7 +81,8 @@ function InstagramCover({ permalink, cover }: { permalink: string; cover?: Sanit
           alt={cover.alt}
           width={900}
           height={1600}
-          loading="lazy"
+          // Loads up front, behind the splash tiles, so it's ready before it's scrolled to.
+          fetchPriority="low"
           className="block size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
         />
       )}

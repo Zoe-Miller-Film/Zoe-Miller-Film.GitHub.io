@@ -1,4 +1,5 @@
 import type { Social as SocialContent, SocialPost } from "../../sanity/content";
+import { Posy } from "../flowers/Posy";
 import { SectionHeading } from "../SectionHeading";
 import { Carousel } from "./Carousel";
 import { parseSocialUrl, type SocialEmbed } from "./parseSocialUrl";
@@ -17,13 +18,15 @@ export function Social({ social }: SocialProps) {
 
   return (
     <section id="social" className="relative bg-bisque px-6 pt-16 pb-24 text-grout md:px-12">
-      {/* Wide screens put the carousel beside the heading, which shrinks to make room for it. */}
+      {/* Wide screens put the carousel beside the heading, which is sized to leave room for it (Casting's matches). */}
       <div
         className={vertical.length > 0 ? "grid gap-x-8 gap-y-14 lg:grid-cols-[26vw_minmax(0,1fr)] lg:items-center" : ""}
       >
         <div>
-          <SectionHeading className={vertical.length > 0 ? "lg:text-[8.5vw]" : ""}>{social.heading}</SectionHeading>
+          <SectionHeading className="-ml-[0.045em] lg:text-[8.5vw]">{social.heading}</SectionHeading>
           {social.intro && <p className="mt-6 max-w-[58ch] text-xl leading-relaxed">{social.intro}</p>}
+          {/* Reaches a little past the text on both sides, and closer to the carousel when that's underneath. */}
+          <Posy className="-mx-3 mt-5 max-w-[30rem] max-lg:-mb-6" />
         </div>
         {vertical.length > 0 && (
           <Carousel label={social.heading}>

@@ -37,6 +37,20 @@ const bio = [
   "She is currently developing her next short and is open to collaborations.",
 ];
 
+const castingCredits = [
+  { title: "Dusty the Cowboy Variety Hour", format: "Feature" },
+  { title: "Frick", format: "Proof of Concept", note: "Directed by & Starring Patrick Keheler" },
+  { title: "Lucky Penny", format: "Thesis Short" },
+  { title: "Jigsawdio", format: "Advertisement" },
+  { title: "Dog Breath", format: "Thesis Short" },
+  { title: "Chic ‘N’ Stu", format: "Music Video" },
+  { title: "Happy Days are Here Again", format: "Thesis Short" },
+  { title: "Happy Campers", format: "Short" },
+  { title: "Have We Fallen", format: "Short" },
+  { title: "Noah Has a Sister", format: "Short" },
+  { title: "Don’t Look Back in Anger", format: "Music Video" },
+];
+
 export const defaultContent: SiteContent = {
   settings: {
     siteTitle: "Zoe Miller Film",
@@ -62,5 +76,12 @@ export const defaultContent: SiteContent = {
     },
     bio: bio.map(paragraph),
   },
-  // No films or social posts yet: those sections stay hidden until there are some.
+  casting: {
+    heading: "Casting",
+    role: "Casting Director",
+    description:
+      "Coordinated auditions, self-tapes, and callbacks with talent. Collaborated closely with directors and producers on final talent selections.",
+    credits: castingCredits.map((credit, i) => ({ _key: `credit-${i}`, ...credit })),
+  },
+  // No films, social posts or contact details yet: those sections stay hidden until there are some.
 };

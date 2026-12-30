@@ -53,6 +53,20 @@ const bio = [
   "She is currently developing her next short and is open to collaborations.",
 ];
 
+const castingCredits = [
+  { title: "Dusty the Cowboy Variety Hour", format: "Feature" },
+  { title: "Frick", format: "Proof of Concept", note: "Directed by & Starring Patrick Keheler" },
+  { title: "Lucky Penny", format: "Thesis Short" },
+  { title: "Jigsawdio", format: "Advertisement" },
+  { title: "Dog Breath", format: "Thesis Short" },
+  { title: "Chic ‘N’ Stu", format: "Music Video" },
+  { title: "Happy Days are Here Again", format: "Thesis Short" },
+  { title: "Happy Campers", format: "Short" },
+  { title: "Have We Fallen", format: "Short" },
+  { title: "Noah Has a Sister", format: "Short" },
+  { title: "Don’t Look Back in Anger", format: "Music Video" },
+];
+
 console.log(`Seeding ${client.config().projectId}/${client.config().dataset}…`);
 
 await client
@@ -83,6 +97,15 @@ await client
     _type: "films",
     heading: "Films",
     films: [],
+  })
+  .createIfNotExists({
+    _id: "casting",
+    _type: "casting",
+    heading: "Casting",
+    role: "Casting Director",
+    description:
+      "Coordinated auditions, self-tapes, and callbacks with talent. Collaborated closely with directors and producers on final talent selections.",
+    credits: castingCredits.map((credit) => ({ _type: "castingCredit", _key: key(), ...credit })),
   })
   // Starts empty: posts are added in the studio.
   .createIfNotExists({

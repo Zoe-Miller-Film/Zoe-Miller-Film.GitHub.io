@@ -62,6 +62,23 @@ export type Films = {
   films: Film[];
 };
 
+export type CastingCredit = {
+  _key: string;
+  title: string;
+  /** The kind of project, e.g. "Thesis Short". */
+  format?: string;
+  note?: string;
+  /** Where to watch or read about the project. Clicking the title opens it. */
+  url?: string;
+};
+
+export type Casting = {
+  heading: string;
+  role: string;
+  description?: string;
+  credits: CastingCredit[];
+};
+
 export type SocialPost = {
   _key: string;
   /** Link to a public Instagram post or reel, TikTok video or YouTube video. */
@@ -77,13 +94,27 @@ export type Social = {
   posts: SocialPost[];
 };
 
+export type Contact = {
+  heading: string;
+  intro?: string;
+  email: string;
+  /** Links to Zoe's profiles. Each one's icon is left out if it's empty. */
+  linkedin?: string;
+  imdb?: string;
+  instagram?: string;
+};
+
 export type SiteContent = {
   settings: SiteSettings;
   about: About;
   /** Absent until the Films section is published, so the site still loads without it. */
   films?: Films;
+  /** Absent until the Casting section is published. */
+  casting?: Casting;
   /** Absent until the Social section is published. */
   social?: Social;
+  /** The footer. Absent until the Contact section is published. */
+  contact?: Contact;
 };
 
 const image = `{ asset, crop, hotspot, alt, "dimensions": asset->metadata.dimensions{ width, height } }`;
@@ -98,7 +129,12 @@ const contentQuery = /* groq */ `{
     heading,
     "films": coalesce(films[]->{ _id, title, role, description, url, "awards": coalesce(awards, []), still ${image} }, [])
   },
-  "social": *[_id == "social"][0]{ heading, intro, "posts": coalesce(posts[defined(url)]{ _key, url, note, defined(cover.asset) => { "cover": cover ${image} } }, []) }
+  "casting": *[_id == "casting"][0]{
+    heading, role, description,
+    "credits": coalesce(credits[]{ _key, title, format, note, url }, [])
+  },
+  "social": *[_id == "social"][0]{ heading, intro, "posts": coalesce(posts[defined(url)]{ _key, url, note, defined(cover.asset) => { "cover": cover ${image} } }, []) },
+  "contact": *[_id == "contact"][0]{ heading, intro, email, linkedin, imdb, instagram }
 }`;
 
 async function fetchContent(): Promise<SiteContent> {

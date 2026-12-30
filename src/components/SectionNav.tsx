@@ -9,10 +9,12 @@ type Section = {
 };
 
 /** The sections on the page, leaving out any that are hidden because they're empty. */
-function sectionsOf({ about, films, social }: SiteContent): Section[] {
+function sectionsOf({ about, films, casting, social, contact }: SiteContent): Section[] {
   const sections: Section[] = [{ id: "about", label: about.heading }];
   if (films && films.films.length > 0) sections.push({ id: "films", label: films.heading });
+  if (casting && casting.credits.length > 0) sections.push({ id: "casting", label: casting.heading });
   if (social && embeddablePosts(social).length > 0) sections.push({ id: "social", label: social.heading });
+  if (contact) sections.push({ id: "contact", label: contact.heading });
   return sections;
 }
 
@@ -73,7 +75,7 @@ export function SectionNav({ content, height, visible }: SectionNavProps) {
   return (
     <nav
       aria-label="Sections"
-      className={`fixed top-0 right-0 z-20 flex items-center pr-2 transition-[opacity,visibility] duration-300 sm:pr-4 ${
+      className={`fixed top-0 right-0 z-20 flex items-center pr-2 max-[370px]:pr-1 transition-[opacity,visibility] duration-300 sm:pr-4 ${
         visible ? "" : "invisible opacity-0"
       }`}
       style={{ height }}
@@ -89,7 +91,7 @@ export function SectionNav({ content, height, visible }: SectionNavProps) {
             <a
               href={`#${id}`}
               aria-current={id === current ? "location" : undefined}
-              className="relative flex items-center rounded-[2px] px-2 font-primary text-sm font-semibold tracking-wide whitespace-nowrap text-cream uppercase decoration-2 underline-offset-4 outline-cream transition-colors duration-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=location]:text-veil aria-[current=location]:no-underline max-[350px]:px-1.5 max-[350px]:text-xs sm:px-4 sm:text-lg lg:px-5 lg:text-xl"
+              className="relative flex items-center rounded-[2px] px-2 font-primary text-sm font-semibold tracking-wide whitespace-nowrap text-cream uppercase decoration-2 underline-offset-4 outline-cream transition-colors duration-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=location]:text-veil aria-[current=location]:no-underline max-[520px]:px-1 max-[520px]:text-[13px] max-[420px]:text-xs max-[385px]:text-[11px] max-[345px]:px-0.5 max-[345px]:text-[10px] sm:px-4 sm:text-lg lg:px-5 lg:text-xl"
             >
               {label}
             </a>

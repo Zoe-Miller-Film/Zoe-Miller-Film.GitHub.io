@@ -1,4 +1,5 @@
 import { use, useEffect, type CSSProperties } from "react";
+import { Contact } from "./components/contact/Contact";
 import { PageContent } from "./components/PageContent";
 import { SectionNav } from "./components/SectionNav";
 import { TileBackground } from "./components/TileBackground";
@@ -108,6 +109,7 @@ export function App() {
       >
         <PageContent content={content} />
       </main>
+      {content.contact && <Contact contact={content.contact} />}
     </div>
   );
 }
